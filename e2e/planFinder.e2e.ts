@@ -49,7 +49,8 @@ test('the slider says the value it holds, on the chart and past its end', async 
 
 test('the chat calls the site\'s MCP tools and shows their bills under the answer', async ({ page }) => {
   let sent = '';
-  await useScriptedModel(page, ({ messages }) => {
+  await useScriptedModel(page, ({ model, messages }) => {
+    expect(model).toBe('openrouter/free');
     if (messages.at(-1)?.role !== 'tool') {
       sent = JSON.stringify(messages.at(-1)?.content);
       return [

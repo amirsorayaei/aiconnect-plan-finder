@@ -28,7 +28,12 @@ const ROWS: { label: string; value: (bill: Bill) => string }[] = [
 ];
 
 // The site key is public, so it may ship in the bundle. Without one the chat still runs on AI Wallet or OpenRouter.
-const createClient = () => new AiConnect({ siteKey: process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY });
+// OpenRouter's free router keeps the demo free for a visitor with no credits. It picks among free models that can call
+// tools. The SDK's default, openrouter/auto, bills the visitor's credits.
+const createClient = () => new AiConnect({
+  siteKey: process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY,
+  openRouterModel: 'openrouter/free',
+});
 
 function headline({ cheapest }: Comparison, deliveries: number): string {
   const names = cheapest.map((plan) => plan.name).join(' and ');

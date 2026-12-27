@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000, drag across the chart, then click **Ask my AI about this volume**. To get an answer, connect [AI Wallet](https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge) or choose Sign in with OpenRouter. Everything else works with no account, no key and no database.
+Open http://localhost:3000, drag across the chart, then click **Ask my AI about this volume**. To get an answer, connect [AI Wallet](https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge) or choose Sign in with OpenRouter, which needs no credits here: the demo asks for OpenRouter's free models (`openRouterModel` in `app/PlanFinder.tsx`). Everything else works with no account, no key and no database.
 
 For your own domain, set `NEXT_PUBLIC_TENSORPASS_SITE_KEY` to the key from `npx @tensorpass/aiconnect site-key <domain>`, and `SITE_URL` to the site's public address unless it runs on Vercel. The key goes into the bundle, so build again after you change it. `.env.example` lists both.
 

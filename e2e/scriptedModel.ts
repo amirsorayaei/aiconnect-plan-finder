@@ -5,6 +5,7 @@
 import type { Page } from '@playwright/test';
 
 export interface ModelRequest {
+  model: string;
   messages: { role: string; content: unknown }[];
 }
 
