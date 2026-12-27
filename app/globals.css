@@ -1,0 +1,332 @@
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #17203a;
+  --quiet: #59617a;
+  --rule: #dce0ea;
+  --action: #17203a;
+  --action-ink: #ffffff;
+  --starter: #008a72;
+  --growth: #6a4bd8;
+  --scale: #d4571e;
+  --error: #b3261e;
+  --aic-font: var(--font-page), sans-serif;
+  --aic-radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161b2e;
+    --ink: #eceff8;
+    --quiet: #a4acc4;
+    --rule: #323a55;
+    --action: #eceff8;
+    --action-ink: #161b2e;
+    --starter: #1f9ea6;
+    --growth: #8f76f0;
+    --scale: #dd6a35;
+    --error: #ff9a8c;
+  }
+}
+
+.starter { --plan: var(--starter); }
+.growth { --plan: var(--growth); }
+.scale { --plan: var(--scale); }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-page), sans-serif;
+  line-height: 1.45;
+}
+
+main {
+  max-width: 920px;
+  padding: 24px clamp(16px, 5vw, 72px) 96px;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--growth);
+  outline-offset: 2px;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 15px;
+}
+
+.masthead span { color: var(--quiet); }
+
+/* Two lines are always kept, so dragging the volume never moves the chart. */
+h1 {
+  min-height: 2lh;
+  max-width: 20ch;
+  margin: 48px 0 24px;
+  font-size: clamp(32px, 5.4vw, 56px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.controls input {
+  width: 8.5em;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--quiet);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.controls button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--action-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controls [aria-invalid='true'] { border-color: var(--error); }
+
+.controls p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--error);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--plan);
+}
+
+.chart { margin: 0 0 48px; }
+
+.plot {
+  position: relative;
+  height: clamp(260px, 42vw, 380px);
+  margin-left: 44px;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grid {
+  stroke: var(--rule);
+  vector-effect: non-scaling-stroke;
+}
+
+.cost {
+  fill: none;
+  stroke: var(--plan);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.cost.best {
+  stroke-width: 6;
+  opacity: 1;
+}
+
+.tick-y,
+.ticks-x span {
+  position: absolute;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.tick-y {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+
+.ticks-x {
+  position: relative;
+  height: 28px;
+  margin-left: 44px;
+}
+
+.ticks-x span {
+  top: 8px;
+  transform: translateX(-50%);
+}
+
+.ticks-x span:last-child { transform: translateX(-100%); }
+
+.line-name {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.line-name.at-top { transform: translate(calc(-100% - 28px), 0); }
+.line-name.at-right { transform: translate(-100%, calc(-100% - 10px)); }
+
+.cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--plan);
+  transform: translate(-50%, -50%);
+}
+
+.price {
+  position: absolute;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 700;
+  transform: translate(12px, 12px);
+}
+
+.price.flipped { transform: translate(calc(-100% - 12px), 12px); }
+
+/* The range input is the plot's hit area. The cursor line stands for its thumb. */
+.plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.plot input::-webkit-slider-thumb {
+  width: 1px;
+  height: 1px;
+  appearance: none;
+}
+
+.plot input::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  background: transparent;
+}
+
+figcaption,
+caption {
+  color: var(--quiet);
+  font-size: 15px;
+  text-align: left;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+caption { padding-bottom: 12px; }
+
+th,
+td {
+  padding: 9px 0 9px 12px;
+  border-top: 1px solid var(--rule);
+  text-align: right;
+  vertical-align: top;
+}
+
+thead th,
+thead td { border-top: 0; }
+
+tbody th,
+tfoot th {
+  padding-left: 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cheapest {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+main > .aic-launcher { margin-top: 32px; }
+
+/* On a wide screen the page makes room for the open chat, so the chart stays in view beside the answer. */
+@media (min-width: 1000px) {
+  body:has(.aic-panel:popover-open) main { margin-right: var(--aic-panel-width, 420px); }
+}
+
+.receipt {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--aic-border);
+  list-style: none;
+  font-size: 14px;
+}
+
+.receipt li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+.receipt small {
+  grid-column: 2 / -1;
+  color: var(--aic-muted);
+}
+
+@media (max-width: 520px) {
+  table { font-size: 14px; }
+  tfoot th, tfoot td { font-size: 15px; }
+  th, td { padding-left: 6px; }
+  h1 { min-height: 3lh; margin-top: 32px; }
+}
