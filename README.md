@@ -2,6 +2,8 @@
 
 A SaaS pricing page where visitors ask their own AI which plan to take. The AI does the talking, and the site does the arithmetic through three MCP tools. Built with [AI Connect](https://github.com/tensorpass/aiconnect) and Next.js.
 
+**[Open the live demo](https://aiconnect-plan-finder.vercel.app)**. To ask it something, sign in with a free OpenRouter account.
+
 ![The pricing page with the chat open beside it. The chat recommends the Growth plan, and lists the bills behind the answer.](docs/screenshot.png)
 
 *Acme Webhooks is a fictional company. In this screenshot the model's words come from the test script in `e2e/`. The page, the tool calls and the bills are real output of this app.*
